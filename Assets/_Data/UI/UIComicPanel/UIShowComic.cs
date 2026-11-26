@@ -42,7 +42,7 @@ public class UIShowComic : NhoxBehaviour, IPointerDownHandler
 
         comicPanel[imageIndex].color = new Color(currentColor.r, currentColor.g, currentColor.b, targetAlpha);
         imageIndex++;
-        if (imageIndex >= comicPanel.Length)
+        if (imageIndex >= comicPanel.Length - 1)
             FinishComicShow();
 
         onComplete?.Invoke();

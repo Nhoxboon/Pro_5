@@ -32,7 +32,7 @@ public class CarController : NhoxBehaviour
     [SerializeField] protected float backWheelTraction = 1;
 
     [Header("Engine Settings")]
-    protected float speed;
+    public float speed { get; private set; }
     [Range(7, 12)]
     [SerializeField] protected float maxSpeed = 10;
     [Range(0.5f, 10)]
@@ -62,6 +62,7 @@ public class CarController : NhoxBehaviour
     [SerializeField] protected CarInteraction carInteraction;
     [SerializeField] protected CarHealthController carHealth;
     public CarHealthController CarHealth => carHealth;
+    [SerializeField] protected CarSFX carSFX;
 
     protected override void Start()
     {
@@ -104,6 +105,7 @@ public class CarController : NhoxBehaviour
         LoadRigidbody();
         LoadCarInteraction();
         LoadCarHealth();
+        LoadCarSFX();
     }
 
     protected void LoadCarWheels()
@@ -137,9 +139,18 @@ public class CarController : NhoxBehaviour
         Debug.Log(transform.name + " LoadCarHealth", gameObject);
     }
 
+    protected void LoadCarSFX()
+    {
+        if(carSFX != null) return;
+        carSFX = GetComponentInChildren<CarSFX>();
+        Debug.Log(transform.name + " LoadCarSFX", gameObject);
+    }
+
     public void ActivateCar(bool active)
     {
         CarActive = active;
+
+        carSFX?.ActiveCarSFX(active);
         rb.constraints = !active ? RigidbodyConstraints.FreezeAll : RigidbodyConstraints.None;
     }
 

@@ -10,12 +10,12 @@ public class FriendlyFireToggle : NhoxBehaviour, IPointerEnterHandler, IPointerE
 
     protected void OnEnable()
     {
-        friendlyFireToggle.onValueChanged.AddListener(delegate { OnFriendlyFireToggle(); });
+        friendlyFireToggle.onValueChanged.AddListener(OnFriendlyFireToggle);
     }
 
     protected void OnDisable()
     {
-        friendlyFireToggle.onValueChanged.RemoveListener(delegate { OnFriendlyFireToggle(); });
+        friendlyFireToggle.onValueChanged.RemoveListener(OnFriendlyFireToggle);
     }
 
     protected override void LoadComponents()
@@ -31,10 +31,23 @@ public class FriendlyFireToggle : NhoxBehaviour, IPointerEnterHandler, IPointerE
         Debug.Log(transform.name + ": Load Friendly Fire Toggle", gameObject);
     }
 
-    public void OnFriendlyFireToggle()
+    public void OnFriendlyFireToggle(bool value)
+    {
+        GameManager.Instance.friendlyFire = value;
+    }
+
+    public void LoadValue()
+    {
+        int friendlyFireInt = PlayerPrefs.GetInt("FriendlyFire", 0);
+        bool friendlyFire = friendlyFireInt == 1;
+        friendlyFireToggle.isOn = friendlyFire;
+    }
+
+    public void SaveFriendlyFireSetting()
     {
         bool friendlyFire = GameManager.Instance.friendlyFire;
-        GameManager.Instance.friendlyFire = !friendlyFire;
+        int friendlyFireInt = friendlyFire ? 1 : 0;
+        PlayerPrefs.SetInt("FriendlyFire", friendlyFireInt);
     }
 
     public void OnPointerEnter(PointerEventData eventData)

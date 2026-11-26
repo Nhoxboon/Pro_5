@@ -5,12 +5,12 @@ using UnityEngine.UI;
 
 public abstract class BaseSlider : NhoxBehaviour
 {
-    [SerializeField] protected Slider sfxSlider;
+    [SerializeField] protected Slider slider;
     [SerializeField] protected TextMeshProUGUI sfxSliderTxt;
 
-    protected virtual void OnEnable() => sfxSlider.onValueChanged.AddListener(SliderValue);
+    protected virtual void OnEnable() => slider.onValueChanged.AddListener(SliderValue);
 
-    protected virtual void OnDisable() => sfxSlider.onValueChanged.RemoveListener(SliderValue);
+    protected virtual void OnDisable() => slider.onValueChanged.RemoveListener(SliderValue);
 
     protected override void LoadComponents()
     {
@@ -21,8 +21,8 @@ public abstract class BaseSlider : NhoxBehaviour
 
     protected void LoadSlider()
     {
-        if(sfxSlider != null) return;
-        sfxSlider = GetComponentInChildren<Slider>();
+        if(slider != null) return;
+        slider = GetComponentInChildren<Slider>();
         Debug.Log(transform.name + ": LoadSlider", gameObject);
     }
 

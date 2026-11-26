@@ -255,6 +255,7 @@ public class UIManager : NhoxSingleton<UIManager>
         yield return null;
         SwitchTo(uiInGame.transform);
         GameManager.Instance.GameStart();
+        ControlsManager.Instance.SwitchToCharacterControls();
 
         StartCoroutine(isQuickStart ? ChangeImageAlpha(0, .1f, null) : ChangeImageAlpha(0, 1, null));
     }
@@ -279,7 +280,11 @@ public class UIManager : NhoxSingleton<UIManager>
 
     public void SwitchToMainMenu() => SwitchTo(uiMainMenu.transform);
     public void SwitchToUpgradesUI() => SwitchTo(uiUpgrades.transform);
-    public void SwitchToSettingsUI() => SwitchTo(uiSettings.transform);
+    public void SwitchToSettingsUI()
+    {
+        SwitchTo(uiSettings.transform);
+        uiSettings.LoadSettings();
+    }
     public void SwitchToCreditsUI() => SwitchTo(uiCredits.transform);
     public void SwitchToComicPanelUI() => SwitchTo(uiComicPanel.transform);
     public void SwitchToMissionSelectionUI() => SwitchTo(uiMissionSel.transform);

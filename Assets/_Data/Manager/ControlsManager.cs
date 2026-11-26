@@ -13,7 +13,10 @@ public class ControlsManager : NhoxSingleton<ControlsManager>
     protected override void Start()
     {
         base.Start();
-        SwitchToCharacterControls();
+        if (GameManager.Instance.quickStart)
+            SwitchToCharacterControls();
+        else
+            SwitchToUIControls();
     }
 
     public void SwitchToCharacterControls()

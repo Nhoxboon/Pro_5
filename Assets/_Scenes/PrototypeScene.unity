@@ -18262,10 +18262,10 @@ RectTransform:
   - {fileID: 628704227}
   m_Father: {fileID: 2065367838}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 275, y: -65}
-  m_SizeDelta: {x: 450, y: 130}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &216517654
 MonoBehaviour:
@@ -28911,7 +28911,7 @@ AudioSource:
   m_GameObject: {fileID: 444082573}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 7095839936281771075, guid: efa68e39a8186474ea09c4bdbbb38ae1, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 5ff823f546b52574a931e1d9b44290a6, type: 3}
   m_PlayOnAwake: 0
@@ -38279,7 +38279,7 @@ AudioSource:
   m_GameObject: {fileID: 677784044}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 7095839936281771075, guid: efa68e39a8186474ea09c4bdbbb38ae1, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 729d0c6e91a28994a9016e7844e408bb, type: 3}
   m_PlayOnAwake: 0
@@ -38407,10 +38407,10 @@ RectTransform:
   - {fileID: 1826611618}
   m_Father: {fileID: 2065367838}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 275, y: -361.24}
-  m_SizeDelta: {x: 450, y: 130}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &688915703
 MonoBehaviour:
@@ -42262,10 +42262,10 @@ RectTransform:
   - {fileID: 1504036305}
   m_Father: {fileID: 2065367838}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 275, y: -213.12}
-  m_SizeDelta: {x: 450, y: 130}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &909672047
 MonoBehaviour:
@@ -44511,10 +44511,10 @@ RectTransform:
   - {fileID: 1267534501}
   m_Father: {fileID: 2065367838}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 275, y: -657.48}
-  m_SizeDelta: {x: 450, y: 130}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1038027439
 MonoBehaviour:
@@ -46700,10 +46700,10 @@ MonoBehaviour:
   m_FillRect: {fileID: 516505250}
   m_HandleRect: {fileID: 693296017}
   m_Direction: 0
-  m_MinValue: 0
+  m_MinValue: 0.001
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0
+  m_Value: 0.001
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -46719,8 +46719,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2963cdebb814417db03d11818322bcc8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SFXSlider
-  sfxSlider: {fileID: 1193454197}
+  slider: {fileID: 1193454197}
   sfxSliderTxt: {fileID: 2091112385}
+  audioMixer: {fileID: 24100000, guid: efa68e39a8186474ea09c4bdbbb38ae1, type: 2}
+  sliderMultiplier: 25
+  sfxParameter: sfxVolume
 --- !u!1 &1193879672
 GameObject:
   m_ObjectHideFlags: 0
@@ -49698,10 +49701,10 @@ RectTransform:
   - {fileID: 424489223}
   m_Father: {fileID: 2065367838}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 275, y: -509.36002}
-  m_SizeDelta: {x: 450, y: 130}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1327766221
 MonoBehaviour:
@@ -52072,7 +52075,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40ce3724e3d94f889ea229344f3602cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
-  playBgm: 1
+  playBgm: 0
   bgmSource: {fileID: 1020224129}
   bgmClips:
   - {fileID: 8300000, guid: 2f2f3504a2e8ab74c9081a2b30c1ce23, type: 3}
@@ -72693,8 +72696,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57dc66677085448796560ae0466117ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BGMSlider
-  sfxSlider: {fileID: 1790348920}
+  slider: {fileID: 1790348920}
   sfxSliderTxt: {fileID: 262333645}
+  audioMixer: {fileID: 24100000, guid: efa68e39a8186474ea09c4bdbbb38ae1, type: 2}
+  sliderMultiplier: 25
+  bgmParameter: backgroundVolume
 --- !u!114 &1790348920
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72739,10 +72745,10 @@ MonoBehaviour:
   m_FillRect: {fileID: 2108420188}
   m_HandleRect: {fileID: 1356371152}
   m_Direction: 0
-  m_MinValue: 0
+  m_MinValue: 0.001
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0
+  m_Value: 0.001
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -78065,6 +78071,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UISettings
   sfxSlider: {fileID: 1193454198}
   bgmSlider: {fileID: 1790348919}
+  friendlyFireToggle: {fileID: 1551922343}
 --- !u!1 &1838625360
 GameObject:
   m_ObjectHideFlags: 0
@@ -82232,7 +82239,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   friendlyFire: 1
-  quickStart: 1
+  quickStart: 0
 --- !u!4 &2121725636
 Transform:
   m_ObjectHideFlags: 0
@@ -82408,7 +82415,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2133655299
 RectTransform:
   m_ObjectHideFlags: 0

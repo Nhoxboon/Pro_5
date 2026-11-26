@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEngine;
 using Random = UnityEngine.Random;
 
 public class AudioManager : NhoxSingleton<AudioManager>
@@ -57,5 +58,34 @@ public class AudioManager : NhoxSingleton<AudioManager>
         StopAllBGM();
         int randomIndex = Random.Range(0, bgmClips.Length);
         PlayBGM(randomIndex);
+    }
+
+    public void SFXWithDelayAndFade(AudioSource sfx, bool play, float targetVolume, float delay = 0, float fadeDuration = 1)
+        => StartCoroutine(SFXDelayAndFadeCoroutine(sfx, play, targetVolume, delay, fadeDuration));
+
+    protected IEnumerator SFXDelayAndFadeCoroutine(AudioSource sfx, bool play, float targetVolume, float delay = 0, float fadeDuration = 1)
+    {
+        yield return new WaitForSeconds(delay);
+
+        float startVolume = play ? 0 : sfx.volume;
+        float endVolume = play ? targetVolume : 0;
+        float elapsedTime = 0f;
+
+        if(play)
+        {
+            sfx.volume = 0;
+            sfx.Play();
+        }
+
+        while (elapsedTime < fadeDuration)
+        {
+            elapsedTime += Time.deltaTime;
+            sfx.volume = Mathf.Lerp(startVolume, endVolume, elapsedTime / fadeDuration);
+            yield return null;
+        }
+        sfx.volume = endVolume;
+
+        if (!play)
+            sfx.Stop();
     }
 }

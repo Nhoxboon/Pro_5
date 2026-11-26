@@ -18,6 +18,14 @@ public class PlayerMovement : NhoxBehaviour
     protected float verticalVelocity;
     protected float Speed => isRunning ? runSpeed : walkSpeed;
 
+    protected bool canPlayFootStepsSFX;
+
+    protected override void Start()
+    {
+        base.Start();
+        Invoke(nameof(AllowPlayFootStepsSFX), 1f);
+    }
+
     protected void Update()
     {
         if(PlayerCtrl.Instance.IsDead || !PlayerCtrl.Instance.PlayerInput.controlsEnabled) return;
@@ -77,9 +85,12 @@ public class PlayerMovement : NhoxBehaviour
 
     protected void PlayFootStepsSFX()
     {
+        if(!canPlayFootStepsSFX) return;
         if(isRunning)
             PlayerCtrl.Instance.PlayerSFX.PlayRunSFX();
         else
             PlayerCtrl.Instance.PlayerSFX.PlayWalkSFX();
     }
+
+    protected void AllowPlayFootStepsSFX() => canPlayFootStepsSFX = true;
 }
