@@ -31,8 +31,8 @@ public class PlayerInteraction : NhoxBehaviour
                 closestDistance = distance;
                 closestInteractable = interactable;
             }
-
-            closestInteractable?.HighlightActive(true);
         }
+
+        closestInteractable?.HighlightActive(true);
     }
 }

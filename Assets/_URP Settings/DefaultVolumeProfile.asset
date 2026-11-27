@@ -85,10 +85,10 @@ MonoBehaviour:
     m_Value: 1
   threshold:
     m_OverrideState: 1
-    m_Value: 0.9
+    m_Value: 1
   intensity:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0.6
   scatter:
     m_OverrideState: 1
     m_Value: 0.7
@@ -99,6 +99,9 @@ MonoBehaviour:
     m_OverrideState: 1
     m_Value: {r: 1, g: 1, b: 1, a: 1}
   highQualityFiltering:
+    m_OverrideState: 1
+    m_Value: 0
+  filter:
     m_OverrideState: 1
     m_Value: 0
   downscale:
@@ -129,7 +132,7 @@ MonoBehaviour:
   active: 1
   mode:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 2
   neutralHDRRangeReductionMode:
     m_OverrideState: 1
     m_Value: 2
@@ -519,18 +522,18 @@ MonoBehaviour:
   m_Name: DefaultVolumeProfile
   m_EditorClassIdentifier: 
   components:
+  - {fileID: -8771630636144976010}
+  - {fileID: -8641620477313828451}
   - {fileID: -6197129639164098050}
   - {fileID: -3455099397329007338}
   - {fileID: 5741539248674599617}
   - {fileID: 3206197257332503511}
-  - {fileID: -8641620477313828451}
   - {fileID: 849353615337640065}
   - {fileID: -4631302556982197785}
   - {fileID: 7392577321884139896}
   - {fileID: -5262017321416588258}
   - {fileID: 210498813160145949}
   - {fileID: 4982908136282318051}
-  - {fileID: -8771630636144976010}
   - {fileID: -6030738795914357215}
   - {fileID: 6068724008644881108}
   - {fileID: -5724000893831110805}
