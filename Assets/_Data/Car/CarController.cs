@@ -16,6 +16,7 @@ public class CarController : NhoxBehaviour
     [SerializeField] protected Rigidbody rb;
     public Rigidbody Rb => rb;
     [SerializeField] protected CarWheel[] wheels;
+    public CarWheel[] Wheels => wheels;
 
     [Range(30, 60)] [SerializeField] protected float turnSensitivity = 30;
 

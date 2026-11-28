@@ -15,6 +15,9 @@ public class CarWheel : NhoxBehaviour
     [SerializeField] protected GameObject model;
     public GameObject Model => model;
 
+    [SerializeField] protected TrailRenderer trail;
+    public TrailRenderer Trail => trail;
+
     protected float defaultSideStiffness;
 
     protected override void LoadComponents()
@@ -22,6 +25,7 @@ public class CarWheel : NhoxBehaviour
         base.LoadComponents();
         LoadCollider();
         LoadModel();
+        LoadTrail();
     }
 
     protected void LoadCollider()
@@ -36,6 +40,13 @@ public class CarWheel : NhoxBehaviour
         if (model != null) return;
         model = GetComponentInChildren<MeshRenderer>().gameObject;
         Debug.Log(transform.name + " LoadModel", gameObject);
+    }
+
+    protected void LoadTrail()
+    {
+        if (trail != null) return;
+        trail = GetComponentInChildren<TrailRenderer>();
+        Debug.Log(transform.name + " LoadTrail", gameObject);
     }
 
     public void SetDefaultStiffness(float value)
