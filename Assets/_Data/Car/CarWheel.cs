@@ -20,6 +20,12 @@ public class CarWheel : NhoxBehaviour
 
     protected float defaultSideStiffness;
 
+    protected override void Awake()
+    {
+        base.Awake();
+        trail.emitting = false;
+    }
+
     protected override void LoadComponents()
     {
         base.LoadComponents();

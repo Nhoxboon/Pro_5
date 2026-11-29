@@ -64,6 +64,7 @@ public class CarController : NhoxBehaviour
     [SerializeField] protected CarHealthController carHealth;
     public CarHealthController CarHealth => carHealth;
     [SerializeField] protected CarSFX carSFX;
+    [SerializeField] protected CarTrail carTrail;
 
     protected override void Start()
     {
@@ -107,6 +108,7 @@ public class CarController : NhoxBehaviour
         LoadCarInteraction();
         LoadCarHealth();
         LoadCarSFX();
+        LoadCarTrail();
     }
 
     protected void LoadCarWheels()
@@ -147,6 +149,13 @@ public class CarController : NhoxBehaviour
         Debug.Log(transform.name + " LoadCarSFX", gameObject);
     }
 
+    protected void LoadCarTrail()
+    {
+        if(carTrail != null) return;
+        carTrail = GetComponentInChildren<CarTrail>();
+        Debug.Log(transform.name + " LoadCarTrail", gameObject);
+    }
+
     public void ActivateCar(bool active)
     {
         CarActive = active;
@@ -157,6 +166,9 @@ public class CarController : NhoxBehaviour
 
     public void BrakeTheCar()
     {
+        carTrail.EmitTrailOff();
+        rb.linearDamping = 1f;
+
         motorForce = 0f;
         isDrifting = true;
         frontDriftFactor = 0.9f;

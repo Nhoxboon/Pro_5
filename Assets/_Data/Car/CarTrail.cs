@@ -5,6 +5,7 @@ public class CarTrail : NhoxBehaviour
 {
     [SerializeField] protected CarController car;
     [SerializeField] protected LayerMask whatIsGround;
+    protected bool canEmitTrail = true;
 
     protected void FixedUpdate()
     {
@@ -34,15 +35,24 @@ public class CarTrail : NhoxBehaviour
 
     protected void ApplyTrailOnTheGround()
     {
+        if (!canEmitTrail) return;
+
         foreach (CarWheel wheel in car.Wheels)
         {
             WheelHit hit;
             if (wheel.Col.GetGroundHit(out hit))
             {
-                wheel.Trail.enabled = whatIsGround == (whatIsGround | (1 << hit.collider.gameObject.layer));
+                wheel.Trail.emitting = whatIsGround == (whatIsGround | (1 << hit.collider.gameObject.layer));
             }
             else
-                wheel.Trail.enabled = false;
+                wheel.Trail.emitting = false;
         }
+    }
+
+    public void EmitTrailOff()
+    {
+        canEmitTrail = false;
+        foreach (var wheel in car.Wheels)
+            wheel.Trail.emitting = false;
     }
 }
