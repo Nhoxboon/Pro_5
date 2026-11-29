@@ -13,6 +13,10 @@ public class PlayerCamFollow : AimComponent
     [Range(3f, 5f)] 
     [SerializeField] protected float camSensitivity = 3.5f;
 
+    [SerializeField] protected float preciseAimCameraDistance = 6f;
+    [SerializeField] protected float regularAimCameraDistance = 7f;
+    [SerializeField] protected float camChangeRate = 5f;
+
     protected override void LoadComponents()
     {
         base.LoadComponents();
@@ -28,6 +32,9 @@ public class PlayerCamFollow : AimComponent
     
     public void UpdateCamPos()
     {
+        bool cameraCanMove = Vector3.Distance(cameraTarget.position, DesiredCameraPos()) > 1f;
+        if(!cameraCanMove) return;
+
         cameraTarget.position =
             Vector3.Lerp(cameraTarget.position, DesiredCameraPos(), camSensitivity * Time.deltaTime);
     }
@@ -37,6 +44,21 @@ public class PlayerCamFollow : AimComponent
         cameraTarget.position = transform.position;
         return cameraTarget;
     }
+
+    public void ChangeCameraDistanceWhenPrecise(bool enable)
+    {
+        if (enable)
+        {
+            CameraManager.Instance.ChangeCameraDistance(preciseAimCameraDistance, camChangeRate);
+            Time.timeScale = 0.9f;
+        }
+        else
+        {
+            CameraManager.Instance.ChangeCameraDistance(regularAimCameraDistance, camChangeRate);
+            Time.timeScale = 1f;
+        }
+    }
+
 
     protected Vector3 DesiredCameraPos()
     {

@@ -4,7 +4,6 @@ using UnityEngine;
 public class AimComponent : NhoxBehaviour
 {
     [SerializeField] protected PlayerAimCtrl aimCtrl;
-    public PlayerAimCtrl AimCtrl => aimCtrl;
 
     protected override void LoadComponents()
     {

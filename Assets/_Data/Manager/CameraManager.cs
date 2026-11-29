@@ -48,7 +48,11 @@ public class CameraManager : NhoxSingleton<CameraManager>
                 distanceChangeRate * Time.deltaTime);
     }
 
-    public void ChangeCameraDistance(float distance) => targetCamDistance = distance;
+    public void ChangeCameraDistance(float distance, float newChangeRate = 0.25f)
+    {
+        distanceChangeRate = newChangeRate;
+        targetCamDistance = distance;
+    }
 
     public void ChangeCameraTarget(Transform target, float cameraDistance = 10, float newLookaheadTime = 0)
     {

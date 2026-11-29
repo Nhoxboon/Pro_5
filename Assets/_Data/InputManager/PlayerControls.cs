@@ -235,6 +235,15 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PreciseAim"",
+                    ""type"": ""Button"",
+                    ""id"": ""7611e0f8-cca7-4b28-a0ad-9fc89d8d8ca1"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -512,6 +521,17 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""action"": ""UI Pause"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""08101363-5da0-4405-9e8b-d457af1ac2f7"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PreciseAim"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -781,6 +801,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_Player_Interaction = m_Player.FindAction("Interaction", throwIfNotFound: true);
         m_Player_UIMissionTooltipSwitch = m_Player.FindAction("UI Mission Tooltip Switch", throwIfNotFound: true);
         m_Player_UIPause = m_Player.FindAction("UI Pause", throwIfNotFound: true);
+        m_Player_PreciseAim = m_Player.FindAction("PreciseAim", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_UIPause = m_UI.FindAction("UI Pause", throwIfNotFound: true);
@@ -887,6 +908,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Interaction;
     private readonly InputAction m_Player_UIMissionTooltipSwitch;
     private readonly InputAction m_Player_UIPause;
+    private readonly InputAction m_Player_PreciseAim;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -963,6 +985,10 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @UIPause => m_Wrapper.m_Player_UIPause;
         /// <summary>
+        /// Provides access to the underlying input action "Player/PreciseAim".
+        /// </summary>
+        public InputAction @PreciseAim => m_Wrapper.m_Player_PreciseAim;
+        /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
         public InputActionMap Get() { return m_Wrapper.m_Player; }
@@ -1036,6 +1062,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @UIPause.started += instance.OnUIPause;
             @UIPause.performed += instance.OnUIPause;
             @UIPause.canceled += instance.OnUIPause;
+            @PreciseAim.started += instance.OnPreciseAim;
+            @PreciseAim.performed += instance.OnPreciseAim;
+            @PreciseAim.canceled += instance.OnPreciseAim;
         }
 
         /// <summary>
@@ -1095,6 +1124,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @UIPause.started -= instance.OnUIPause;
             @UIPause.performed -= instance.OnUIPause;
             @UIPause.canceled -= instance.OnUIPause;
+            @PreciseAim.started -= instance.OnPreciseAim;
+            @PreciseAim.performed -= instance.OnPreciseAim;
+            @PreciseAim.canceled -= instance.OnPreciseAim;
         }
 
         /// <summary>
@@ -1526,6 +1558,13 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnUIPause(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "PreciseAim" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPreciseAim(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

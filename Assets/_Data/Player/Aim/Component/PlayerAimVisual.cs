@@ -21,6 +21,8 @@ public class PlayerAimVisual : AimComponent
     
     public void UpdateAimVisuals()
     {
+        aimCtrl.Aim.SetAimPointRotationToForward();
+
         var playerAtk = PlayerCtrl.Instance.PlayerAttack;
         aimLaser.enabled = playerAtk.WeaponReady;
         

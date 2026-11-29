@@ -26,6 +26,7 @@ public class ControlsManager : NhoxSingleton<ControlsManager>
         Controls.Car.Disable();
         PlayerCtrl.Instance?.PlayerInput.SetControlsEnabled(true);
         UIManager.Instance?.UIInGame.SwitchToPlayerUI();
+        Cursor.visible = false;
     }
 
     public void SwitchToUIControls()
@@ -33,6 +34,7 @@ public class ControlsManager : NhoxSingleton<ControlsManager>
         Controls.UI.Enable();
         Controls.Player.Disable();
         Controls.Car.Disable();
+        Cursor.visible = true;
         PlayerCtrl.Instance?.PlayerInput.SetControlsEnabled(false);
     }
 
@@ -43,5 +45,6 @@ public class ControlsManager : NhoxSingleton<ControlsManager>
         Controls.Player.Disable();
         PlayerCtrl.Instance?.PlayerInput.SetControlsEnabled(false);
         UIManager.Instance?.UIInGame.SwitchToCarUI();
+        Cursor.visible = false;
     }
 }

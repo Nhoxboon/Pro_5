@@ -83,7 +83,7 @@ public class PlayerAttack : NhoxBehaviour
         var playerAim = PlayerCtrl.Instance.PlayerAim.Aim;
         Vector3 dir = (playerAim.AimPoint.position - GunPoint().position).normalized;
 
-        if (!playerAim.IsAimingPrecisely && playerAim.Target() is null)
+        if (!playerAim.IsAimingPrecisely)
             dir.y = 0;
 
         return dir;

@@ -32,7 +32,10 @@ public class PlayerInput : NhoxBehaviour
         SetupAimInput();
 
         SetupReloadInput(instance);
-        controls.Player.LockTarget.performed += ctx => instance.PlayerAim.Aim.SwitchLockTarget();
+
+        controls.Player.PreciseAim.performed += _ => instance.PlayerAim.Aim.EnablePreciseAiming(true);
+        controls.Player.PreciseAim.canceled += _ => instance.PlayerAim.Aim.EnablePreciseAiming(false);
+
         controls.Player.Interaction.performed += _ => instance.PlayerInteraction.InteractWithClosest();
 
         SetupEquipInput(instance);

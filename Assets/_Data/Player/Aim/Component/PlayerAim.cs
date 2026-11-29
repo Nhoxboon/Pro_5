@@ -3,23 +3,20 @@ using UnityEngine;
 
 public class PlayerAim : AimComponent
 {
-    [Header("Aim Info")] 
     [SerializeField] protected Camera mainCamera;
 
-    [SerializeField] protected bool isAimingPrecisely;
-    public bool IsAimingPrecisely => isAimingPrecisely;
-    [SerializeField] protected bool isLockTarget;
+    [Header("Aim Settings")]
     [SerializeField] protected Transform aimPoint;
     public Transform AimPoint => aimPoint;
+    [SerializeField] protected bool isAimingPrecisely;
+    public bool IsAimingPrecisely => isAimingPrecisely;
+    [SerializeField] protected float offsetChangeRate = 6f;
+    protected float offsetY;
 
-    [SerializeField] protected LayerMask aimLayerMask;
+    [Header("Layer")]
+    [SerializeField] protected LayerMask preciseAimLayer;
+    [SerializeField] protected LayerMask regularAimLayer;
     protected RaycastHit lastKnownMouseHit;
-
-    protected void Update()
-    {
-        //Note: Test purpose
-        if(Input.GetKeyDown(KeyCode.P)) isAimingPrecisely = !isAimingPrecisely;
-    }
 
     protected override void LoadComponents()
     {
@@ -38,8 +35,10 @@ public class PlayerAim : AimComponent
 
     protected void LoadAimLayer()
     {
-        if (aimLayerMask != 0) return;
-        aimLayerMask = LayerMask.GetMask("Ground", "Obstacles", "Enemy");
+        if (preciseAimLayer != 0) return;
+        preciseAimLayer = LayerMask.GetMask("Default", "Ground", "Enemy", "Environment", "Enemy's Ability", "Enemy's Projectile");
+        if (regularAimLayer != 0) return;
+        regularAimLayer = LayerMask.GetMask("Ground", "Enemy", "Environment");
         Debug.Log(transform.name + " LoadAimLayer", gameObject);
     }
 
@@ -50,38 +49,40 @@ public class PlayerAim : AimComponent
         Debug.Log(transform.name + " LoadAimPoint", gameObject);
     }
 
-    public Transform Target()
+    public void EnablePreciseAiming(bool enable)
     {
-        var hitInfo = GetMouseHitInfo();
-        if (hitInfo.transform is not null && hitInfo.transform.TryGetComponent(out Target _))
-            return hitInfo.transform;
-        return null;
+        isAimingPrecisely = !isAimingPrecisely;
+        Cursor.visible = false;
+        aimCtrl.CamFollow.ChangeCameraDistanceWhenPrecise(enable);
     }
 
-    
     public void UpdateAimPos()
     {
-        var target = Target();
-        if (target is not null && isLockTarget)
-        {
-            aimPoint.position = target.TryGetComponent(out Renderer rend) ? rend.bounds.center : target.position;
-            return;
-        }
-        
         aimPoint.position = GetMouseHitInfo().point;
-        if (!isAimingPrecisely)
-            aimPoint.position = new Vector3(aimPoint.position.x, aimCtrl.transform.parent.position.y + 1f, aimPoint.position.z);
+        Vector3 newAimPos = isAimingPrecisely ? aimPoint.position : aimCtrl.transform.position;
+        aimPoint.position = new Vector3(aimPoint.position.x, newAimPos.y + AdjustOffsetY(), aimPoint.position.z);
+    }
+
+    protected float AdjustOffsetY()
+    {
+        offsetY = isAimingPrecisely
+            ? Mathf.Lerp(offsetY, 0, offsetChangeRate * Time.unscaledDeltaTime * 0.5f)
+            : Mathf.Lerp(offsetY, 1f, offsetChangeRate * Time.unscaledDeltaTime);
+        return offsetY;
     }
 
     public RaycastHit GetMouseHitInfo()
     {
         Ray ray = mainCamera.ScreenPointToRay(PlayerCtrl.Instance.PlayerInput.MouseInput);
 
-        if (!Physics.Raycast(ray, out var hitInfo, Mathf.Infinity, aimLayerMask))
+        LayerMask aimLayer = isAimingPrecisely ? preciseAimLayer : regularAimLayer;
+
+        if (!Physics.Raycast(ray, out var hitInfo, Mathf.Infinity, aimLayer))
             return lastKnownMouseHit;
         lastKnownMouseHit = hitInfo;
         return hitInfo;
     }
-    
-    public void SwitchLockTarget() => isLockTarget = !isLockTarget;
+
+    public void SetAimPointRotationToForward() =>
+        aimPoint.rotation = Quaternion.LookRotation(mainCamera.transform.forward);
 }
