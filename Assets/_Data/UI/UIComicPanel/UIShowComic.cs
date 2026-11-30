@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -13,6 +12,8 @@ public class UIShowComic : NhoxBehaviour, IPointerDownHandler
     protected Image myImage;
     [SerializeField] protected bool comicShowOver;
 
+    private Coroutine imageFade;
+
     protected override void Start()
     {
         base.Start();
@@ -23,34 +24,43 @@ public class UIShowComic : NhoxBehaviour, IPointerDownHandler
     protected void ShowNextImage()
     {
         if (comicShowOver) return;
-        StartCoroutine(ChangeImageAlpha(1, 1.5f, ShowNextImage));
+
+        if (!HasCurrentImage())
+        {
+            FinishComicShow();
+            return;
+        }
+
+        imageFade = StartCoroutine(ChangeImageAlpha(comicPanel[imageIndex], 1, 1.5f));
     }
 
-    protected IEnumerator ChangeImageAlpha(float targetAlpha, float duration, Action onComplete)
+    private bool HasCurrentImage()
+    {
+        return comicPanel != null && imageIndex >= 0 && imageIndex < comicPanel.Length;
+    }
+
+    private IEnumerator ChangeImageAlpha(Image image, float targetAlpha, float duration)
     {
         float time = 0;
-        Color currentColor = comicPanel[imageIndex].color;
+        Color currentColor = image.color;
         float startAlpha = currentColor.a;
 
         while (time < duration)
         {
             time += Time.deltaTime;
             float alpha = Mathf.Lerp(startAlpha, targetAlpha, time / duration);
-            comicPanel[imageIndex].color = new Color(currentColor.r, currentColor.g, currentColor.b, alpha);
+            image.color = new Color(currentColor.r, currentColor.g, currentColor.b, alpha);
             yield return null;
         }
 
-        comicPanel[imageIndex].color = new Color(currentColor.r, currentColor.g, currentColor.b, targetAlpha);
+        image.color = new Color(currentColor.r, currentColor.g, currentColor.b, targetAlpha);
+        imageFade = null;
         imageIndex++;
-        if (imageIndex >= comicPanel.Length - 1)
-            FinishComicShow();
-
-        onComplete?.Invoke();
+        ShowNextImage();
     }
 
     protected void FinishComicShow()
     {
-        StopAllCoroutines();
         comicShowOver = true;
         btnToEnable.gameObject.SetActive(true);
         myImage.raycastTarget = false;
@@ -63,10 +73,13 @@ public class UIShowComic : NhoxBehaviour, IPointerDownHandler
 
     protected void ShowNextImageOnClick()
     {
-        if (imageIndex >= comicPanel.Length)
-            FinishComicShow();
-        if (comicShowOver)
-            return;
+        if (comicShowOver || !HasCurrentImage()) return;
+
+        if (imageFade != null)
+        {
+            StopCoroutine(imageFade);
+            imageFade = null;
+        }
 
         comicPanel[imageIndex].color = Color.white;
         imageIndex++;

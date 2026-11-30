@@ -49,5 +49,9 @@ public class PlayerAimVisual : AimComponent
         aimLaser.SetPosition(2, endPoint + laserDir * laserTipLength);
     }
 
-    public void EnableAimVisuals(bool enable) => aimLaser.enabled = enable;
+    public void EnableAimVisuals(bool enable)
+    {
+        aimLaser.enabled = enable;
+        aimCtrl.Aim.AimPoint.gameObject.SetActive(enable);
+    }
 }
